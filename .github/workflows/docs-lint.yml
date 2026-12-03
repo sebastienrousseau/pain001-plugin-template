@@ -48,7 +48,7 @@ jobs:
 
       - name: Install codespell (locked)
         run: |
-          pipx install poetry==2.4.1
+          pipx install poetry==2.5.2
           poetry install --only docs-lint --no-root --no-interaction
 
       - name: Spelling (codespell)

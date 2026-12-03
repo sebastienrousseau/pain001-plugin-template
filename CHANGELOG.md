@@ -16,6 +16,9 @@
   | certifi | 2026.10.23 | 2026.11.20 | poetry.lock (advisory floor `>=2026.10.19` unchanged) |
 
   The template and the plugin it generates are unchanged.
+- CI, the release and docs-lint workflows and the devcontainer install
+  Poetry 2.5.2, the version the rest of the suite uses, in place of
+  2.4.1; `poetry.lock` was already written by 2.5.1.
 
 ## [0.0.91] - 2026-11-25
 
