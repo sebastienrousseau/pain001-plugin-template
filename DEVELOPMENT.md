@@ -13,7 +13,7 @@ and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) the design.
 | Tool | Version | Where it is pinned |
 | :--- | :--- | :--- |
 | Python | 3.11 is the floor; CI tests 3.11 and 3.14 | `pyproject.toml`, the `ci.yml` matrix, [toolchain policy](docs/POLICIES.md) |
-| Poetry | 2.4.1 in CI | `ci.yml`, `release.yml`, the devcontainer |
+| Poetry | 2.5.2 in CI | `ci.yml`, `release.yml`, the devcontainer |
 | Python packages | exact versions with hashes | `poetry.lock` |
 | Node | any current LTS | only for `markdownlint-cli2` in the docs-lint job |
 | pre-commit | any | optional; hooks pinned by commit SHA in `.pre-commit-config.yaml` |
