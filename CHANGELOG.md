@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies, in place of Dependabot `#33` to `#36`:
+
+  | Package | From | To | Where |
+  | :--- | :--- | :--- | :--- |
+  | ossf/scorecard-action | 2.5.0 | 2.6.0 | Scorecard workflow |
+  | github/codeql-action/upload-sarif | 4.39.3 | 4.39.5 | Scorecard workflow |
+  | ruff | 0.17.5 | 0.17.6 | poetry.lock, pre-commit hook (was 0.17.4) |
+  | certifi | 2026.10.23 | 2026.11.20 | poetry.lock (advisory floor `>=2026.10.19` unchanged) |
+
+  The template and the plugin it generates are unchanged.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
