@@ -67,9 +67,9 @@ against `pain001` (the core); the maintainer will route them.
 
 Fixes land on the latest release; see
 [SECURITY.md](SECURITY.md#supported-versions). The scaffold requires
-Python 3.11+ and `pain001 >= 0.0.91`.
+Python 3.11+ and `pain001 >= 0.0.92`.
 
 | Version | Supported? |
 | :--- | :--- |
-| 0.0.91 (latest) | ✅ |
-| ≤ 0.0.90 | ❌ upgrade |
+| 0.0.92 (latest) | ✅ |
+| ≤ 0.0.91 | ❌ upgrade |

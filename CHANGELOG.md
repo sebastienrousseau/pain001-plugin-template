@@ -4,8 +4,26 @@
 
 ## [Unreleased]
 
+## [0.0.92] - 2026-12-03
+
 ### Changed
 
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo), which signs
+  this release's commits and tag, so `git verify-tag` against
+  `KEYS.asc` succeeds for them.
+- Release 0.0.92 in lockstep with the pain001 suite. The template and
+  the plugin it generates are unchanged.
+- Require core pain001 0.0.92, in the scaffold, the plugin it
+  generates, SUPPORT.md and the fuzz job; poetry.lock and
+  requirements/fuzz.txt resolve its published artifacts. The core's
+  pyyaml floor rises to 6.0.4, so pyyaml moves from 6.0.3 to 6.0.4 in
+  both; nothing else moves.
+- Suite Consistency pins the core's ecosystem check at `d1fa880`, the
+  pain001 0.0.92 release commit (was `83de54e`, 0.0.91), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`. The check
+  now retries a registry rate limit or timeout instead of failing.
 - Dependencies, in place of Dependabot `#33` to `#36`:
 
   | Package | From | To | Where |
