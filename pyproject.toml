@@ -3,7 +3,7 @@
 name = "pain001-plugin-template"
 version = "0.0.92"
 description = "Cookiecutter scaffold for a pain001 loader plugin."
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
 package-mode = false
 
