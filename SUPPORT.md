@@ -71,5 +71,5 @@ Python 3.11+ and `pain001 >= 0.0.93`.
 
 | Version | Supported? |
 | :--- | :--- |
-| 0.0.93 (latest) | ✅ |
-| ≤ 0.0.92 | ❌ upgrade |
+| 0.0.94 (latest) | ✅ |
+| ≤ 0.0.93 | ❌ upgrade |
