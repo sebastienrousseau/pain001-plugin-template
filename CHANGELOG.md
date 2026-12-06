@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.0.95] - 2026-12-06
+
+### Changed
+
+- Release 0.0.95 in lockstep with the pain001 suite. The template and
+  the plugin it generates are unchanged.
+- Require core pain001 0.0.95, in the scaffold, the plugin it
+  generates, SUPPORT.md and the fuzz job; poetry.lock and
+  requirements/fuzz.txt resolve its published artifacts; only
+  pain001 moves in both.
+- Suite Consistency pins the core's ecosystem check at `0926936`, the
+  pain001 0.0.95 release commit (was `ab0d84c`, 0.0.94), regenerated
+  from pain001's `scripts/render_ecosystem_workflows.py`.
+
 ## [0.0.94] - 2026-12-05
 
 ### Changed
