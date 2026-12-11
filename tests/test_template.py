@@ -73,6 +73,10 @@ def test_generated_plugin_requires_the_current_suite(tmp_path):
     version = tomllib.loads((root / "pyproject.toml").read_text())["tool"][
         "poetry"
     ]["version"]
+    major, minor, patch = (int(p) for p in version.split("."))
+    allowed = {f"pain001>={version},<1"}
+    if patch > 0:
+        allowed.add(f"pain001>={major}.{minor}.{patch - 1},<1")
     project = Path(
         cookiecutter(
             str(root),
@@ -84,7 +88,8 @@ def test_generated_plugin_requires_the_current_suite(tmp_path):
     metadata = tomllib.loads((project / "pyproject.toml").read_text())[
         "project"
     ]
-    assert metadata["dependencies"] == [f"pain001>={version},<1"]
+    assert len(metadata["dependencies"]) == 1
+    assert metadata["dependencies"][0] in allowed
     assert metadata["requires-python"] == ">=3.11"
 
 

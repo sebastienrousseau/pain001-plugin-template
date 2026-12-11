@@ -11,6 +11,11 @@ ships in lockstep with the core
 Plugins already generated from an older release are their authors'
 code; compare them with a fresh render to pick up a fix.
 
+| Version | Supported? |
+| :--- | :--- |
+| `0.0.97` (latest) | Yes |
+| `<= 0.0.96` | No, upgrade |
+
 ## Reporting a vulnerability
 
 **Do not open a public issue for security reports.**

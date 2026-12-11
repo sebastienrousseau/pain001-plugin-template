@@ -4,6 +4,7 @@
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,13 @@ DEFAULTS = {
     ),
     "REQUIREMENTS_CONTENT": (
         "Python 3.11 or newer and Poetry. CI checks the floor and current "
-        "Python on Linux. See [toolchain policy](docs/POLICIES.md)."
+        "Python on Linux and macOS. See [toolchain policy](docs/POLICIES.md)."
+        "\n\n"
+        "| Axis | Minimum toolchain | CI coverage | Policy |\n"
+        "| :--- | :--- | :--- | :--- |\n"
+        "| Python | 3.11 | 3.11 to 3.14 (Linux, macOS) | "
+        "Raised only by documented maintainer decision |\n"
+        "| Poetry | 2.0 | 2.5.2 | Locked in `poetry.lock` |"
     ),
     "ECOSYSTEM_OVERVIEW": (
         "This companion builds on the core pain001 library without "
@@ -86,14 +93,13 @@ DEFAULTS = {
 }
 
 
-def _identity(project: str) -> dict[str, str]:
-    """Return the values derived from the repository's name."""
+def _identity(project: str, version: str) -> dict[str, str]:
+    """Return the values derived from the repository's name and version."""
     repo = f"https://github.com/sebastienrousseau/{project}"
-    # Images are absolute so the README renders where relative paths do
-    # not resolve (PyPI and other registries).
-    raw = f"https://raw.githubusercontent.com/sebastienrousseau/{project}"
     return {
-        "LOGO_URL": f"{raw}/main/docs/logo.svg",
+        "LOGO_URL": "https://cloudcdn.pro/pain001/v1/logos/pain001.svg",
+        "CDN_PROJECT": project,
+        "DEMO_VERSION": version,
         "PROJECT_NAME_LOWER": project,
         "REPO_URL": repo,
         "REPO_SLUG": f"sebastienrousseau/{project}",
@@ -108,7 +114,14 @@ def _identity(project: str) -> dict[str, str]:
 def render() -> str:
     """Fill every canonical placeholder without changing the layout."""
     values = json.loads((ROOT / "docs/readme-values.json").read_text())
-    defaults = {**DEFAULTS, **_identity(values["PROJECT_NAME"]), **values}
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"][
+        "poetry"
+    ]["version"]
+    defaults = {
+        **DEFAULTS,
+        **_identity(values["PROJECT_NAME"], version),
+        **values,
+    }
     template = (ROOT / "docs/readme-template.md").read_text()
     return re.sub(
         r"\{\{([A-Z_]+)\}\}", lambda match: defaults[match[1]], template

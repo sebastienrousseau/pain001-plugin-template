@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 [tool.poetry]
 name = "pain001-plugin-template"
-version = "0.0.96"
+version = "0.0.97"
 description = "Cookiecutter scaffold for a pain001 loader plugin."
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
@@ -81,5 +81,5 @@ max-complexity = 10
 [tool.codespell]
 # Spelling gate for the docs-lint job and the pre-commit hook; the lock
 # file is hashes and the rest are caches.
-skip = "./.git,./.venv,./.ruff_cache,./.pytest_cache,./.complexipy_cache,./poetry.lock,*.svg,.coverage"
+skip = "./.git,./.venv,./.ruff_cache,./.pytest_cache,./.complexipy_cache,./site,./build,./dist,./requirements,./poetry.lock,*.svg,*.gif,.coverage"
 quiet-level = 3

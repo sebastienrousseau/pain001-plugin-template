@@ -1,18 +1,16 @@
 {
   "name": "pain001-plugin-template",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  "build": {
+    "dockerfile": "Dockerfile"
   },
-  "postCreateCommand": "pipx install poetry==2.5.2 && poetry install --all-extras && make check",
+  "postCreateCommand": "python3 -m pip install --user poetry==2.5.2 && ~/.local/bin/poetry install --all-extras && ~/.local/bin/poetry run make check",
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-python.python",
         "charliermarsh.ruff",
         "DavidAnson.vscode-markdownlint",
-        "streetsidesoftware.code-spell-checker",
-        "EditorConfig.EditorConfig"
+        "streetsidesoftware.code-spell-checker"
       ],
       "settings": {
         "python.defaultInterpreterPath": ".venv/bin/python",
