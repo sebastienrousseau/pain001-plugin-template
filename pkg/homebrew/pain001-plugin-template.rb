@@ -4,8 +4,8 @@
 class Pain001PluginTemplate < Formula
   desc "Cookiecutter scaffold for a pain001 loader plugin"
   homepage "https://github.com/sebastienrousseau/pain001-plugin-template"
-  url "https://github.com/sebastienrousseau/pain001-plugin-template/archive/refs/tags/v0.0.97.tar.gz"
-  version "0.0.97"
+  url "https://github.com/sebastienrousseau/pain001-plugin-template/archive/refs/tags/v0.0.98.tar.gz"
+  version "0.0.98"
   license any_of: ["Apache-2.0", "MIT"]
 
   def install

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.0.98] - 2026-12-11
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite. The Cookiecutter template and generated loader plugin behaviour are unchanged.
+- Upgrade `README.md` (`docs/readme-template.md`, `docs/readme-values.json` and `scripts/render_readme.py`) to remove the leftover template comment header, point the logo, `demo-0.0.98.gif` and manual badge at `pain001-plugin-template` dedicated endpoints (`cloudcdn.pro/pain001-plugin-template` and `https://sebastienrousseau.com/pain001-plugin-template/`), expand the ecosystem table to all 14 suite repositories, list six concrete capability rows alongside structured features, limitations and documentation tables, and append the author copyright link.
+- Fold Dependabot update: `filelock` 4.3.2 to 4.3.3 in `poetry.lock` (#46).
+
 ## [0.0.97] - 2026-12-11
 
 ### Added

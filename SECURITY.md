@@ -13,8 +13,8 @@ code; compare them with a fresh render to pick up a fix.
 
 | Version | Supported? |
 | :--- | :--- |
-| `0.0.97` (latest) | Yes |
-| `<= 0.0.96` | No, upgrade |
+| `0.0.98` (latest) | Yes |
+| `<= 0.0.97` | No, upgrade |
 
 ## Reporting a vulnerability
 
