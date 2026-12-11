@@ -2,8 +2,12 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.complexipy_cache/
 dist/
+build/
+site/
 *.egg-info/
 .coverage
 coverage.xml
 htmlcov/
+.DS_Store

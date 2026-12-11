@@ -24,14 +24,16 @@ jobs:
       - run: poetry check --lock
       - run: poetry install --no-interaction
       - run: poetry run make check sec
-      - name: Build the complete source distribution
+      - name: Build the complete source distribution and CycloneDX SBOM
         run: |
           version=$(python -c "import pathlib,tomllib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['tool']['poetry']['version'])")
           echo "VERSION=$version" >> "$GITHUB_ENV"
           mkdir -p dist
           git archive --format=tar --prefix="pain001-plugin-template-${version}/" HEAD | gzip -n > "dist/pain001-plugin-template-${version}.tar.gz"
-          (cd dist && sha256sum ./*.tar.gz > SHA256SUMS)
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+          python3 scripts/generate_sbom.py
+          (cd dist && sha256sum ./*.tar.gz ./*.cdx.json > SHA256SUMS)
+      - name: Generate SLSA build provenance attestation for signed tag release
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/*
       - name: Retain the candidate artifacts

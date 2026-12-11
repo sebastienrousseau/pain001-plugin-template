@@ -24,6 +24,7 @@ import subprocess
 import sysconfig
 import venv
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -150,10 +151,15 @@ def test_every_readme_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', README)
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    prefix = (
-        "https://raw.githubusercontent.com/sebastienrousseau/"
-        "pain001-plugin-template/main/"
+    assert not [
+        s
+        for s in sources
+        if urlparse(s).hostname == "raw.githubusercontent.com"
+    ]
+    assert "https://cloudcdn.pro/pain001/v1/logos/pain001.svg" in sources
+    assert any(
+        s.startswith(
+            "https://cloudcdn.pro/pain001-plugin-template/v1/images/demo-"
+        )
+        for s in sources
     )
-    tree = [s.removeprefix(prefix) for s in sources if s.startswith(prefix)]
-    assert {"docs/logo.svg", ".github/demo.gif"} <= set(tree)
-    assert all((ROOT / path).is_file() for path in tree), tree

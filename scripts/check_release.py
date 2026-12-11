@@ -9,22 +9,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def scaffold_version() -> str:
+def allowed_floors(version: str, *, strict_tag: bool = False) -> set[str]:
+    """Return allowed pain001 floors (exact on tag, or patch-1 on branch)."""
+    floors = {version}
+    if not strict_tag:
+        major, minor, patch = (int(p) for p in version.split("."))
+        if patch > 0:
+            floors.add(f"{major}.{minor}.{patch - 1}")
+    return floors
+
+
+def scaffold_version(*, strict_tag: bool = False) -> str:
     """Return the scaffold's version after checking its own floors."""
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"][
         "poetry"
     ]
     version = project["version"]
-    assert project["dependencies"]["pain001"] == f">={version},<1"
+    allowed = {
+        f">={v},<1" for v in allowed_floors(version, strict_tag=strict_tag)
+    }
+    assert project["dependencies"]["pain001"] in allowed
     assert project["dependencies"]["python"] == ">=3.11,<4"
     return version
 
 
-def check_generated(version: str) -> None:
+def check_generated(version: str, *, strict_tag: bool = False) -> None:
     """Refuse a generated plugin that does not require this core."""
     template = ROOT / "{{cookiecutter.project_name}}" / "pyproject.toml"
     generated = tomllib.loads(template.read_text())["project"]
-    assert generated["dependencies"] == [f"pain001>={version},<1"]
+    allowed = {
+        f"pain001>={v},<1"
+        for v in allowed_floors(version, strict_tag=strict_tag)
+    }
+    assert len(generated["dependencies"]) == 1
+    assert generated["dependencies"][0] in allowed
     assert generated["requires-python"] == ">=3.11"
     assert generated["version"] == "0.0.1"
 
@@ -42,10 +60,11 @@ def check_documents(version: str) -> None:
 
 def main() -> None:
     """Refuse inconsistent scaffold and generated-plugin release metadata."""
-    version = scaffold_version()
-    check_generated(version)
+    is_tag = os.environ.get("GITHUB_REF_TYPE") == "tag"
+    version = scaffold_version(strict_tag=is_tag)
+    check_generated(version, strict_tag=is_tag)
     check_documents(version)
-    if os.environ.get("GITHUB_REF_TYPE") == "tag":
+    if is_tag:
         assert os.environ["GITHUB_REF_NAME"] == f"v{version}"
     print(f"scaffold and generated core requirement agree on {version}")
 

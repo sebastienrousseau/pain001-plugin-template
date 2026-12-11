@@ -52,14 +52,37 @@ def test_release_gate_accepts_the_repository(capsys, monkeypatch):
     assert "agree on" in capsys.readouterr().out
 
 
-def test_release_gate_accepts_the_matching_tag(monkeypatch):
-    """On a tag build the tag must name the manifest version."""
+def test_release_gate_accepts_the_matching_tag(tmp_path, monkeypatch):
+    """On a tag build the tag and floors must match the manifest version."""
+    root = _copy_tree(tmp_path)
     version = check_release.tomllib.loads(
-        (ROOT / "pyproject.toml").read_text()
+        (root / "pyproject.toml").read_text()
     )["tool"]["poetry"]["version"]
+    for rel in (
+        "pyproject.toml",
+        "{{cookiecutter.project_name}}/pyproject.toml",
+    ):
+        path = root / rel
+        path.write_text(
+            re.sub(r"0\.0\.\d+", version, path.read_text()).replace(
+                f'version = "{version}"\ndescription = "Loader',
+                'version = "0.0.1"\ndescription = "Loader',
+            )
+        )
+    tpl = root / "{{cookiecutter.project_name}}" / "pyproject.toml"
+    tpl.write_text(
+        re.sub(
+            r'^version = "[^"]+"',
+            'version = "0.0.1"',
+            tpl.read_text(),
+            flags=re.M,
+        )
+    )
+    monkeypatch.setattr(check_release, "ROOT", root)
     monkeypatch.setenv("GITHUB_REF_TYPE", "tag")
     monkeypatch.setenv("GITHUB_REF_NAME", f"v{version}")
     check_release.main()
+    assert check_release.allowed_floors("0.1.0", strict_tag=False) == {"0.1.0"}
 
 
 def test_release_gate_refuses_another_tag(monkeypatch):

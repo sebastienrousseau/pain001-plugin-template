@@ -7,7 +7,7 @@ crates.io, npm and other registries, which do not resolve relative paths.
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-plugin-template/main/docs/logo.svg" alt="pain001-plugin-template logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-plugin-template logo" width="128" />
 </p>
 
 <h1 align="center">pain001-plugin-template</h1>
@@ -26,7 +26,7 @@ crates.io, npm and other registries, which do not resolve relative paths.
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-plugin-template/main/.github/demo.gif" alt="Rendering the template, running the generated plugin's tests at 100% coverage, and pain001 discovering the installed loader" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-plugin-template/v1/images/demo-0.0.97.gif" alt="Rendering the template, running the generated plugin's tests at 100% coverage, and pain001 discovering the installed loader" width="100%" />
 </p>
 
 ---
@@ -73,13 +73,18 @@ cd pain001-plugin-template
 poetry install --all-extras
 ```
 
-Download the versioned source archive from [GitHub Releases](https://github.com/sebastienrousseau/pain001-plugin-template/releases/tag/v0.0.96). This scaffold is distributed as source, not as a PyPI package.
+Download the versioned source archive from [GitHub Releases](https://github.com/sebastienrousseau/pain001-plugin-template/releases/tag/v0.0.97). This scaffold is distributed as source, not as a PyPI package. Because it ships Cookiecutter template text rather than compiled native binaries, `musl` static binaries do not apply; distro recipes (`pkg/`) and Repology tracking status (not yet tracked in two or more distributions) are documented in [`docs/packaging.md`](docs/packaging.md).
 
 ---
 
 ## Requirements
 
-Python 3.11 or newer and Poetry. CI checks the floor and current Python on Linux. See [toolchain policy](docs/POLICIES.md).
+Python 3.11 or newer and Poetry. CI checks the floor and current Python on Linux and macOS. See [toolchain policy](docs/POLICIES.md).
+
+| Axis | Minimum toolchain | CI coverage | Policy |
+| :--- | :--- | :--- | :--- |
+| Python | 3.11 | 3.11 to 3.14 (Linux, macOS) | Raised only by documented maintainer decision |
+| Poetry | 2.0 | 2.5.2 | Locked in `poetry.lock` |
 
 ---
 
@@ -186,13 +191,13 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-[Authoring guide](docs/usage.md) · [Plugin contract (core)](https://github.com/sebastienrousseau/pain001/blob/main/docs/plugins.md) · [Developer guide](DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Family map](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem)
+[Authoring guide](docs/usage.md) · [Plugin contract (core)](https://github.com/sebastienrousseau/pain001/blob/main/docs/plugins.md) · [Migration guide](docs/MIGRATION.md) · [Packaging guide](docs/packaging.md) · [ADRs](docs/adr/0001-entry-point-plugin-scaffold.md) · [Developer guide](DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) · [Family map](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem)
 
 ---
 
 ## Stability guarantees
 
-Version 0.0.96, in lockstep with the pain001 suite. The scaffold's first tagged release was 0.0.82; each release advances with the suite by one 0.0.1 step. Generated third-party plugins retain their own initial 0.0.1 version. The core plugin contract remains pre-1.0.
+Version 0.0.97, in lockstep with the pain001 suite. The scaffold's first tagged release was 0.0.82; each release advances with the suite by one 0.0.1 step. Generated third-party plugins retain their own initial 0.0.1 version. The core plugin contract remains pre-1.0.
 
 ---
 

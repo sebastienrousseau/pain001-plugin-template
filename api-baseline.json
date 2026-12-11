@@ -1,0 +1,12 @@
+{
+  "plugin.ExampleLoader": [
+    "class"
+  ],
+  "plugin.ExampleLoader.load": [
+    "path"
+  ],
+  "plugin.ExampleLoader.load_streaming": [
+    "path",
+    "chunk_size"
+  ]
+}

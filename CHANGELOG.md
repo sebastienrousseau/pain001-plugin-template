@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance declaration (`.compliance.yml`), rendered HTML manual and AST API reference (`scripts/build_docs.py --strict`) deployed via GitHub Pages workflow (`.github/workflows/docs.yml`), link checking (`scripts/check_links.py`), architecture decision record (`docs/adr/0001-entry-point-plugin-scaffold.md`), migration guide (`docs/MIGRATION.md`) and packager guide (`docs/packaging.md`).
+- `GNUmakefile` `PREFIX`/`DESTDIR` staged install contract, `pkg/` packaging recipes, CycloneDX 1.5 SBOM generator (`scripts/generate_sbom.py`), reproducible build check (`scripts/check_reproducible.py`), AST API breakage check (`scripts/check_api.py` and `api-baseline.json`), dependency baseline ratchet (`scripts/check_dependencies.py`, `dependency-baseline.json` and `docs/DEPENDENCIES.md`), ClusterFuzzLite integration (`.clusterfuzzlite/` and `.github/workflows/cflite-pr.yml`) and digest-pinned `.devcontainer/Dockerfile` CI smoke build.
+
+### Changed
+
+- Release 0.0.97 in lockstep with the pain001 suite. README logo and demo GIF load from `cloudcdn.pro`, with a minimum-toolchain policy table and link to the family implementation plan.
+
 ## [0.0.96] - 2026-12-08
 
 ### Changed
