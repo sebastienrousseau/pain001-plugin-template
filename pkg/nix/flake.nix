@@ -16,7 +16,7 @@
         in {
           default = pkgs.stdenvNoCC.mkDerivation {
             pname = "pain001-plugin-template";
-            version = "0.0.97";
+            version = "0.0.98";
             src = ./../..;
             installPhase = ''
               mkdir -p $out/share/pain001-plugin-template

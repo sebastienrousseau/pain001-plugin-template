@@ -16,8 +16,7 @@ DEFAULTS = {
     "LICENSE_SPDX": "Apache-2.0 OR MIT",
     "LICENSE_URL_ENCODED": "Apache--2.0%20OR%20MIT",
     "REGISTRY_BADGE_IMAGE": "https://img.shields.io/badge/distribution-source%20only-fc8d62",
-    "API_DOCS_URL": "docs/usage.md",
-    "API_DOCS_BADGE_IMAGE": "https://img.shields.io/badge/docs-source-blue.svg",
+    "API_DOCS_BADGE_IMAGE": "https://img.shields.io/badge/docs-manual-blue",
     "ECOSYSTEM_LOGO": "python",
     "DOCS_LOGO": "readthedocs",
     "MIN_TOOLCHAIN_BADGE_LABEL": "Python-3.11%2B",
@@ -87,8 +86,10 @@ DEFAULTS = {
     ),
     "LICENSE_CONTENT": (
         "Dual-licensed under [Apache-2.0](LICENSE-APACHE) OR "
-        "[MIT](LICENSE-MIT), at your option. "
-        "Dependencies retain their own licences."
+        "[MIT](LICENSE-MIT), at your option. See [LICENSE](LICENSE). "
+        "Dependencies retain their own licences.\n\n"
+        'Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" '
+        'rel="author">Sebastien Rousseau</a>.'
     ),
 }
 
@@ -97,7 +98,8 @@ def _identity(project: str, version: str) -> dict[str, str]:
     """Return the values derived from the repository's name and version."""
     repo = f"https://github.com/sebastienrousseau/{project}"
     return {
-        "LOGO_URL": "https://cloudcdn.pro/pain001/v1/logos/pain001.svg",
+        "API_DOCS_URL": f"https://sebastienrousseau.com/{project}/",
+        "LOGO_URL": f"https://cloudcdn.pro/{project}/v1/logos/{project}.svg",
         "CDN_PROJECT": project,
         "DEMO_VERSION": version,
         "PROJECT_NAME_LOWER": project,

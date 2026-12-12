@@ -71,5 +71,5 @@ Python 3.11+ and the matching `pain001` suite release.
 
 | Version | Supported? |
 | :--- | :--- |
-| 0.0.97 (latest) | ✅ |
-| ≤ 0.0.96 | ❌ upgrade |
+| 0.0.98 (latest) | ✅ |
+| ≤ 0.0.97 | ❌ upgrade |

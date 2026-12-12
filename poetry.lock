@@ -662,14 +662,14 @@ docs = ["readthedocs-sphinx-search", "sphinx"]
 
 [[package]]
 name = "filelock"
-version = "4.3.2"
+version = "4.3.3"
 description = "A platform independent file lock."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "filelock-4.3.2-py3-none-any.whl", hash = "sha256:02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b"},
-    {file = "filelock-4.3.2.tar.gz", hash = "sha256:4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3"},
+    {file = "filelock-4.3.3-py3-none-any.whl", hash = "sha256:a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3"},
+    {file = "filelock-4.3.3.tar.gz", hash = "sha256:91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"},
 ]
 
 [[package]]
@@ -1077,14 +1077,14 @@ files = [
 
 [[package]]
 name = "pain001"
-version = "0.0.97"
+version = "0.0.98"
 description = "Pain001 is a Python Library for Automating ISO 20022-Compliant Payment Files Using CSV Data."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "pain001-0.0.97-py3-none-any.whl", hash = "sha256:34c21a3d1213a69bd7f4627bb31f774313da805590952ea376f2fc37e42b2930"},
-    {file = "pain001-0.0.97.tar.gz", hash = "sha256:344b5119524a384e2f94cfdfb2c83be3d226447aea5d381df61456a4a6c3c376"},
+    {file = "pain001-0.0.98-py3-none-any.whl", hash = "sha256:99fc836818b207c1ff848920304768534aee990f5b8cc2b5dc070571bda4f662"},
+    {file = "pain001-0.0.98.tar.gz", hash = "sha256:9d3442a83f7d81b6d29a3dc4d0036ae1cb9d9df4be36f3473ce54f5d3b2832fd"},
 ]
 
 [package.dependencies]
@@ -1864,4 +1864,4 @@ docs = ["jinja2", "sphinx", "sphinx_rtd_theme"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4"
-content-hash = "ba27bbb4c5113d16e01a4a8f4cab26c97dfc1779f59498c89aad609579396285"
+content-hash = "5f09724ae3d400e18576d155b86295faae5b8e739eb18366f478e94e26cd328b"

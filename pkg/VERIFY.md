@@ -8,7 +8,7 @@ archive, `SHA256SUMS`, a CycloneDX 1.5 SBOM and SLSA build provenance.
 ## 1. Verify SLSA build provenance
 
 ```sh
-gh attestation verify pain001-plugin-template-0.0.97.tar.gz \
+gh attestation verify pain001-plugin-template-0.0.98.tar.gz \
   --repo sebastienrousseau/pain001-plugin-template
 ```
 
@@ -23,5 +23,5 @@ sha256sum --check SHA256SUMS
 Import [`KEYS.asc`](../KEYS.asc) and verify the annotated release tag:
 
 ```sh
-git tag -v v0.0.97
+git tag -v v0.0.98
 ```

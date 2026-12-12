@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 Name:           pain001-plugin-template
-Version:        0.0.97
+Version:        0.0.98
 Release:        1%{?dist}
 Summary:        Cookiecutter scaffold for a pain001 loader plugin
 License:        Apache-2.0 OR MIT
